@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>MenuQR Pro — نظام المطاعم الكامل</title>
+<style>
+:root{--brand:#c2410c;--brand2:#7c2d12;--bg:#fff7ed;--card:#fff;--ink:#1c1917;--mut:#78716c;--line:#fed7aa;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--info:#2563eb}
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header img{width:46px;height:46px;border-radius:12px;object-fit:cover;background:#fff3}
+header h1{font-size:20px}header p{font-size:12px;opacity:.9}.sp{flex:1}
+button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-family:inherit}
+.btn{background:var(--brand);color:#fff}.btn2{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btnOk{background:var(--ok);color:#fff}.btnBad{background:var(--bad);color:#fff}.btnInfo{background:var(--info);color:#fff}.sm{padding:5px 10px;font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:74px;z-index:19}
+nav button{background:#ffedd5;color:var(--brand2);white-space:nowrap}nav button.on{background:var(--brand);color:#fff}
+main{max-width:1180px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 2px 8px #0001}
+.dish .emo{font-size:44px;text-align:center;background:#ffedd5;border-radius:12px;padding:14px}
+.price{color:var(--brand);font-weight:800;font-size:18px}.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;margin:4px 0 10px;background:#fff}
+label{font-size:13px;font-weight:700;color:var(--brand2)}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
+.b-new{background:var(--info)}.b-prep{background:var(--warn)}.b-ready{background:var(--ok)}.b-done{background:#57534e}.b-low{background:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.kpi b{font-size:26px;color:var(--brand)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:9px;border-bottom:1px solid #ffedd5;text-align:start;font-size:14px}th{background:#ffedd5}
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.col h3{margin-bottom:8px}.order{margin-bottom:10px}
+.bar{display:flex;align-items:flex-end;gap:4px;height:150px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.bar div{flex:1;background:linear-gradient(var(--brand),var(--brand2));border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bar span{position:absolute;bottom:-20px;inset-inline-start:0;font-size:10px;color:var(--mut)}
+#cartFab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:30;box-shadow:0 6px 20px #0003;font-size:16px;padding:14px 20px;border-radius:99px}
+dialog{border:0;border-radius:18px;padding:0;max-width:560px;width:94vw;max-height:90vh}dialog::backdrop{background:#0008}
+.dlg{padding:18px;overflow:auto;max-height:90vh}
+.qr{width:130px;height:130px;display:block;margin:auto}
+.notice{background:#fef3c7;border:1px solid #f59e0b;border-radius:12px;padding:10px;font-size:13px;margin-bottom:12px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:22px}
+@media(max-width:640px){nav{top:104px}header h1{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+ <img id="logo" alt="">
+ <div><h1 id="brandName">مطعم الأطلس</h1><p id="brandSub">الدار البيضاء · 11:00–23:00</p></div>
+ <div class="sp"></div>
+ <button class="btn2 sm" id="langBtn">Français</button>
+ <button class="btn2 sm" id="pinBtn">🔐 <span data-i="staff">الطاقم</span></button>
+</header>
+<nav id="tabs"></nav>
+<main id="view"></main>
+<button id="cartFab" class="btn">🛒 <span data-i="cart">السلة</span> · <b id="cartTotal">0</b> MAD</button>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<footer>MenuQR Pro · <span data-i="demoNote">نسخة تجريبية: البيانات محفوظة في هذا المتصفح فقط (localStorage). النسخة المباعة تُربط بقاعدة بيانات وحساب خاص.</span><br><span data-i="noDomain">النطاق غير مشمول — Domaine non inclus</span></footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(n,a,b)=>{n=Number(n);return isFinite(n)?Math.min(b,Math.max(a,n)):a};
+const uid=()=> 'x'+Math.random().toString(36).slice(2,9);
+const I18N={
+ ar:{staff:'الطاقم',cart:'السلة',demoNote:'نسخة تجريبية: البيانات محفوظة في هذا المتصفح فقط (localStorage). النسخة المباعة تُربط بقاعدة بيانات وحساب خاص.',noDomain:'النطاق غير مشمول — Domaine non inclus',
+ menu:'القائمة',tables:'الطاولات QR',kitchen:'المطبخ',delivery:'التوصيل',stock:'المخزون',personnel:'الموظفون',caisse:'الصندوق',stats:'الإحصائيات',admin:'الإدارة',
+ search:'ابحث عن طبق…',add:'أضف',all:'الكل',order:'اطلب عبر واتساب',name:'الاسم',address:'العنوان / رقم الطاولة',note:'ملاحظة',total:'المجموع',empty:'السلة فارغة',send:'إرسال الطلب',close:'إغلاق',
+ new:'جديد',prep:'قيد التحضير',ready:'جاهز',done:'تم التسليم',advance:'تقديم الحالة',table:'طاولة',free:'حرة',occupied:'مشغولة',print:'طباعة QR',
+ low:'منخفض',qty:'الكمية',unit:'الوحدة',ingredient:'مكوّن',addIng:'إضافة مكوّن',role:'الدور',pointIn:'دخول',pointOut:'خروج',present:'حاضر',absent:'غائب',
+ today:'مبيعات اليوم',month:'مبيعات الشهر',orders:'طلبات',avg:'متوسط الطلب',sales14:'المبيعات آخر 14 يوم',top:'الأطباق الأكثر مبيعاً',
+ save:'حفظ',brand:'اسم المطعم',whatsapp:'رقم واتساب',color:'لون العلامة',logoUp:'الشعار (صورة)',export:'تصدير الإعدادات',import:'استيراد',reset:'إعادة تعيين التجربة',
+ addDish:'إضافة طبق',price:'الثمن MAD',cat:'الصنف',del:'حذف',zones:'مناطق التوصيل',drivers:'السائقون',fee:'رسوم',available:'متاح',busy:'مشغول',assign:'تعيين',
+ locked:'هذه المنطقة للطاقم فقط. أدخل رمز PIN.',pinSet:'اختر رمز PIN جديد (4-8 أرقام) لحماية مناطق الطاقم على هذا الجهاز.',unlock:'فتح',wrongPin:'رمز خاطئ',manualSale:'بيع يدوي',amount:'المبلغ MAD',addSale:'تسجيل البيع'},
+ fr:{staff:'Personnel',cart:'Panier',demoNote:'Démo : données dans ce navigateur uniquement (localStorage). La version vendue est reliée à une base de données et un compte privé.',noDomain:'Domaine non inclus — النطاق غير مشمول',
+ menu:'Menu',tables:'Tables QR',kitchen:'Cuisine',delivery:'Livraison',stock:'Stock',personnel:'Personnel',caisse:'Caisse',stats:'Statistiques',admin:'Admin',
+ search:'Rechercher un plat…',add:'Ajouter',all:'Tout',order:'Commander via WhatsApp',name:'Nom',address:'Adresse / n° de table',note:'Note',total:'Total',empty:'Panier vide',send:'Envoyer la commande',close:'Fermer',
+ new:'Nouvelle',prep:'En préparation',ready:'Prête',done:'Livrée',advance:'Avancer le statut',table:'Table',free:'Libre',occupied:'Occupée',print:'Imprimer QR',
+ low:'Bas',qty:'Quantité',unit:'Unité',ingredient:'Ingrédient',addIng:'Ajouter un ingrédient',role:'Rôle',pointIn:'Entrée',pointOut:'Sortie',present:'Présent',absent:'Absent',
+ today:"Ventes du jour",month:'Ventes du mois',orders:'Commandes',avg:'Panier moyen',sales14:'Ventes 14 derniers jours',top:'Plats les plus vendus',
+ save:'Enregistrer',brand:'Nom du restaurant',whatsapp:'Numéro WhatsApp',color:'Couleur de marque',logoUp:'Logo (image)',export:'Exporter la config',import:'Importer',reset:'Réinitialiser la démo',
+ addDish:'Ajouter un plat',price:'Prix MAD',cat:'Catégorie',del:'Supprimer',zones:'Zones de livraison',drivers:'Livreurs',fee:'Frais',available:'Disponible',busy:'Occupé',assign:'Assigner',
+ locked:'Zone réservée au personnel. Entrez le PIN.',pinSet:'Choisissez un PIN (4-8 chiffres) pour protéger les zones personnel sur cet appareil.',unlock:'Déverrouiller',wrongPin:'PIN incorrect',manualSale:'Vente manuelle',amount:'Montant MAD',addSale:'Enregistrer la vente'}
+};
+let lang=localStorage.getItem('mq_lang')||'ar'; const t=k=>(I18N[lang]&&I18N[lang][k])||k;
+const CATS={mains:['🍲','الأطباق الرئيسية','Plats principaux'],grill:['🍢','المشويات','Grillades'],pizza:['🍕','بيتزا وسناك','Pizza & snack'],drinks:['🥤','مشروبات وحلويات','Boissons & desserts']};
+function seed(){return {
+ brand:{nameAr:'مطعم الأطلس',nameFr:'Restaurant Atlas',city:'الدار البيضاء',hours:'11:00–23:00',whatsapp:'212600000000',color:'#c2410c',logo:''},
+ menu:[
+  ['طاجين لحم بالبرقوق','Tajine de bœuf aux pruneaux',75,'mains','🥘'],['كسكس بالخضار','Couscous aux légumes',55,'mains','🍚'],
+  ['طنجية مراكشية','Tanjia marrakchia',85,'mains','🏺'],['حريرة مغربية','Harira marocaine',25,'mains','🍲'],
+  ['بسطيلة الدجاج','Pastilla au poulet',65,'mains','🥧'],['رفيسة بالدجاج','Rfissa au poulet',60,'mains','🍗'],
+  ['مشكل مشويات','Grillades mixtes',95,'grill','🍢'],['كفتة مشوية','Kefta grillée',55,'grill','🧆'],['دجاج مشوي كامل','Poulet rôti entier',90,'grill','🍗'],
+  ['بيتزا مغربية','Pizza marocaine',45,'pizza','🍕'],['طاكوس دجاج','Tacos poulet',40,'pizza','🌯'],['بانيني كفتة','Panini kefta',30,'pizza','🥪'],
+  ['عصير برتقال طازج','Jus d’orange frais',20,'drinks','🍊'],['أتاي مغربي','Thé marocain',12,'drinks','🍵'],['قهوة','Café',14,'drinks','☕'],
+  ['كعب غزال (4)','Cornes de gazelle (4)',28,'drinks','🌙'],['سلطة مغربية','Salade marocaine',22,'mains','🥗'],['زعلوك','Zaalouk',24,'mains','🍆']
+ ].map((d,i)=>({id:'d'+(i+1),ar:d[0],fr:d[1],price:d[2],cat:d[3],emo:d[4],sold:20+((i*37)%140)})),
+ tables:Array.from({length:12},(_,i)=>({n:i+1,seats:[2,2,4,4,4,6][i%6],occupied:i%4===0})),
+ orders:[
+  {id:'o1',ref:'#1042',client:'يوسف',table:3,items:[['طاجين لحم بالبرقوق',2],['أتاي مغربي',2]],total:174,status:'new',time:Date.now()-6*60000,type:'table'},
+  {id:'o2',ref:'#1043',client:'سارة',table:0,items:[['بيتزا مغربية',1],['عصير برتقال طازج',2]],total:85,status:'prep',time:Date.now()-18*60000,type:'delivery',zone:'المعاريف'},
+  {id:'o3',ref:'#1044',client:'عمر',table:7,items:[['مشكل مشويات',1],['حريرة مغربية',2]],total:145,status:'ready',time:Date.now()-32*60000,type:'table'},
+  {id:'o4',ref:'#1041',client:'خديجة',table:0,items:[['كسكس بالخضار',3]],total:165,status:'done',time:Date.now()-70*60000,type:'delivery',zone:'عين السبع'}
+ ],
+ zones:[{name:'المعاريف',fee:10,mins:25},{name:'عين السبع',fee:15,mins:35},{name:'البرنوصي',fee:15,mins:40},{name:'الحي المحمدي',fee:12,mins:30}],
+ drivers:[{name:'أمين',phone:'06 61 00 00 01',status:'available'},{name:'رشيد',phone:'06 61 00 00 02',status:'busy'},{name:'سفيان',phone:'06 61 00 00 03',status:'available'}],
+ stock:[['لحم بقري',18,'kg',10],['دجاج',26,'kg',12],['سميد كسكس',40,'kg',15],['خضار مشكلة',32,'kg',10],['جبن موزاريلا',4,'kg',8],['برتقال',55,'kg',20],['زيت الزيتون',9,'L',6],['توابل',3,'kg',5],['عجين بيتزا',22,'قطعة',10],['سكر',14,'kg',5]]
+  .map(s=>({id:uid(),name:s[0],qty:s[1],unit:s[2],min:s[3]})),
+ staff:[['الحاج محمد','مدير',true],['فاطمة الزهراء','طباخة رئيسية',true],['ياسين','طباخ',true],['مريم','نادلة',true],['كريم','نادل',false],['نادية','أمينة الصندوق',true],['أمين','سائق توصيل',true]]
+  .map(s=>({id:uid(),name:s[0],role:s[1],present:s[2],since:s[2]?'09:02':''})),
+ sales14:[1240,1380,1190,1520,1710,1980,2210,1340,1420,1280,1605,1830,2140,1765],
+ manualSales:[]
+}}
+let S; try{S=JSON.parse(localStorage.getItem('mq_state_v2'))||seed()}catch(e){S=seed()}
+let cart={}; try{cart=JSON.parse(localStorage.getItem('mq_cart'))||{}}catch(e){cart={}}
+let tab='menu', catFilter='all', query='', unlocked=sessionStorage.getItem('mq_unlocked')==='1';
+const save=()=>{localStorage.setItem('mq_state_v2',JSON.stringify(S));localStorage.setItem('mq_cart',JSON.stringify(cart))};
+const dish=id=>S.menu.find(d=>d.id===id);
+const cartTotal=()=>Object.entries(cart).reduce((a,[id,q])=>a+(dish(id)?dish(id).price*clamp(q,0,99):0),0);
+const TABS=[['menu','🍽️'],['tables','🪑'],['kitchen','👨‍🍳'],['delivery','🛵'],['stock','📦'],['personnel','👥'],['caisse','💰'],['stats','📊'],['admin','⚙️']];
+const STAFF_TABS=['kitchen','delivery','stock','personnel','caisse','stats','admin'];
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ $('#langBtn').textContent=lang==='ar'?'Français':'العربية';
+ $('#brandName').textContent=lang==='ar'?S.brand.nameAr:S.brand.nameFr;
+ $('#brandSub').textContent=S.brand.city+' · '+S.brand.hours;
+ document.documentElement.style.setProperty('--brand',/^#[0-9a-f]{6}$/i.test(S.brand.color)?S.brand.color:'#c2410c');
+ if(S.brand.logo)$('#logo').src=S.brand.logo;
+ $('#tabs').innerHTML=TABS.map(([k,ic])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${ic} ${esc(t(k))}${STAFF_TABS.includes(k)&&!unlocked?' 🔐':''}</button>`).join('');
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+ $('#cartTotal').textContent=cartTotal();}
+function mins(ts){return Math.max(0,Math.round((Date.now()-ts)/60000))+' min'}
+function vMenu(){const list=S.menu.filter(d=>(catFilter==='all'||d.cat===catFilter)&&((d.ar+d.fr).toLowerCase().includes(query.toLowerCase())));
+ return `<div class="notice">📱 ${lang==='ar'?'امسح QR على طاولتك، اختر أطباقك، وأرسل الطلب مباشرة إلى المطبخ وواتساب.':'Scannez le QR de votre table, choisissez, envoyez en cuisine et WhatsApp.'}</div>
+ <input id="q" placeholder="${esc(t('search'))}" value="${esc(query)}">
+ <div class="row" style="margin-bottom:12px"><button class="btn2 sm" data-cat="all">${esc(t('all'))}</button>
+ ${Object.entries(CATS).map(([k,c])=>`<button class="btn2 sm" data-cat="${k}">${c[0]} ${esc(lang==='ar'?c[1]:c[2])}</button>`).join('')}</div>
+ <div class="grid">${list.map(d=>`<div class="card dish"><div class="emo">${esc(d.emo)}</div>
+  <h3 style="margin:8px 0">${esc(lang==='ar'?d.ar:d.fr)}</h3><p class="mut">${esc(lang==='ar'?d.fr:d.ar)}</p>
+  <div class="row between" style="margin-top:10px"><span class="price">${clamp(d.price,0,100000)} MAD</span>
+  <span class="row"><button class="btn2 sm" data-dec="${d.id}">−</button><b>${clamp(cart[d.id]||0,0,99)}</b>
+  <button class="btn sm" data-inc="${d.id}">+ ${esc(t('add'))}</button></span></div></div>`).join('')||'<p class="mut">—</p>'}</div>`}
+function vTables(){const base=location.href.split('?')[0];
+ return `<div class="kpis"><div class="kpi"><b>${S.tables.length}</b><br>${esc(t('tables'))}</div>
+ <div class="kpi"><b>${S.tables.filter(x=>!x.occupied).length}</b><br>${esc(t('free'))}</div>
+ <div class="kpi"><b>${S.tables.filter(x=>x.occupied).length}</b><br>${esc(t('occupied'))}</div></div>
+ <div class="grid">${S.tables.map(tb=>{const url=base+'?table='+tb.n;return `<div class="card" style="text-align:center">
+  <h3>${esc(t('table'))} ${tb.n} · ${tb.seats} 👤</h3>
+  <span class="badge ${tb.occupied?'b-prep':'b-ready'}">${esc(tb.occupied?t('occupied'):t('free'))}</span>
+  <img class="qr" alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}">
+  <p class="mut" style="word-break:break-all">${esc(url)}</p>
+  <div class="row" style="justify-content:center"><button class="btn2 sm" data-togtable="${tb.n}">${esc(tb.occupied?t('free'):t('occupied'))}</button>
+  <button class="btn sm" onclick="window.print()">${esc(t('print'))}</button></div></div>`}).join('')}</div>`}
+function orderCard(o){const next={new:'prep',prep:'ready',ready:'done'}[o.status];
+ return `<div class="card order"><div class="row between"><b>${esc(o.ref)}</b><span class="badge b-${o.status}">${esc(t(o.status))}</span></div>
+ <p class="mut">${esc(o.client)} · ${o.table?esc(t('table'))+' '+o.table:esc(o.zone||'')} · ⏱ ${mins(o.time)}</p>
+ ${o.items.map(i=>`<div class="row between"><span>${esc(i[0])}</span><b>×${clamp(i[1],0,99)}</b></div>`).join('')}
+ <div class="row between" style="margin-top:6px"><b>${clamp(o.total,0,1000000)} MAD</b>
+ ${next?`<button class="btnOk sm" data-adv="${o.id}">${esc(t('advance'))} →</button>`:''}</div></div>`}
+function vKitchen(){return `<div class="kanban">${['new','prep','ready','done'].map(st=>
+ `<div class="col"><h3><span class="badge b-${st}">${esc(t(st))}</span> ${S.orders.filter(o=>o.status===st).length}</h3>
+ ${S.orders.filter(o=>o.status===st).map(orderCard).join('')||'<p class="mut">—</p>'}</div>`).join('')}</div>`}
+function vDelivery(){return `<h2 style="margin-bottom:10px">🛵 ${esc(t('zones'))}</h2>
+ <div class="grid">${S.zones.map(z=>`<div class="card"><h3>${esc(z.name)}</h3><p class="mut">${esc(t('fee'))}: <b>${z.fee} MAD</b> · ⏱ ${z.mins} min</p></div>`).join('')}</div>
+ <h2 style="margin:18px 0 10px">👤 ${esc(t('drivers'))}</h2>
+ <div class="grid">${S.drivers.map((d,i)=>`<div class="card"><div class="row between"><b>${esc(d.name)}</b>
+ <span class="badge ${d.status==='available'?'b-ready':'b-prep'}">${esc(t(d.status))}</span></div>
+ <p class="mut">${esc(d.phone)}</p><button class="btn2 sm" data-driver="${i}">${esc(d.status==='available'?t('busy'):t('available'))}</button></div>`).join('')}</div>
+ <h2 style="margin:18px 0 10px">📦 ${esc(t('delivery'))}</h2>
+ <div class="grid">${S.orders.filter(o=>o.type==='delivery').map(orderCard).join('')||'<p class="mut">—</p>'}</div>`}
+function vStock(){const low=S.stock.filter(s=>s.qty<=s.min);
+ return `${low.length?`<div class="notice">⚠️ ${low.length} ${esc(t('low'))}: ${low.map(s=>esc(s.name)).join('، ')}</div>`:''}
+ <div class="card"><table><tr><th>${esc(t('ingredient'))}</th><th>${esc(t('qty'))}</th><th>${esc(t('unit'))}</th><th></th></tr>
+ ${S.stock.map(s=>`<tr><td>${esc(s.name)} ${s.qty<=s.min?`<span class="badge b-low">${esc(t('low'))}</span>`:''}</td>
+ <td><b>${s.qty}</b></td><td>${esc(s.unit)}</td>
+ <td class="row"><button class="btn2 sm" data-stock="${s.id}|-1">−</button><button class="btn2 sm" data-stock="${s.id}|1">+</button>
+ <button class="btn2 sm" data-stock="${s.id}|10">+10</button></td></tr>`).join('')}</table></div>
+ <div class="card" style="margin-top:12px"><h3>${esc(t('addIng'))}</h3>
+ <label>${esc(t('ingredient'))}</label><input id="ingName"><label>${esc(t('qty'))}</label><input id="ingQty" type="number" value="10">
+ <label>${esc(t('unit'))}</label><input id="ingUnit" value="kg"><button class="btn" id="ingAdd">${esc(t('add'))}</button></div>`}
+function vPersonnel(){return `<div class="kpis"><div class="kpi"><b>${S.staff.filter(s=>s.present).length}/${S.staff.length}</b><br>${esc(t('present'))}</div></div>
+ <div class="grid">${S.staff.map(s=>`<div class="card"><div class="row between"><b>${esc(s.name)}</b>
+ <span class="badge ${s.present?'b-ready':'b-done'}">${esc(s.present?t('present'):t('absent'))}</span></div>
+ <p class="mut">${esc(t('role'))}: ${esc(s.role)}${s.present&&s.since?' · ⏱ '+esc(s.since):''}</p>
+ <button class="${s.present?'btnBad':'btnOk'} sm" data-point="${s.id}">${esc(s.present?t('pointOut'):t('pointIn'))}</button></div>`).join('')}</div>`}
+function dayTotal(){return S.sales14[S.sales14.length-1]+S.manualSales.reduce((a,b)=>a+b,0)}
+function vCaisse(){const month=S.sales14.reduce((a,b)=>a+b,0)*2+dayTotal();
+ return `<div class="kpis"><div class="kpi"><b>${dayTotal()} MAD</b><br>${esc(t('today'))}</div>
+ <div class="kpi"><b>${month} MAD</b><br>${esc(t('month'))}</div>
+ <div class="kpi"><b>${S.orders.length+38}</b><br>${esc(t('orders'))}</div>
+ <div class="kpi"><b>${Math.round(dayTotal()/42)} MAD</b><br>${esc(t('avg'))}</b></div></div>
+ <div class="card"><h3>🧾 ${esc(t('manualSale'))}</h3><label>${esc(t('amount'))}</label>
+ <input id="saleAmt" type="number" min="0" max="100000"><button class="btn" id="saleAdd">${esc(t('addSale'))}</button>
+ ${S.manualSales.length?`<p class="mut" style="margin-top:8px">+ ${S.manualSales.join(' + ')} MAD</p>`:''}</div>
+ <div class="card" style="margin-top:12px"><table><tr><th>#</th><th>${esc(t('name'))}</th><th>${esc(t('total'))}</th><th></th></tr>
+ ${S.orders.map(o=>`<tr><td>${esc(o.ref)}</td><td>${esc(o.client)}</td><td><b>${o.total} MAD</b></td>
+ <td><span class="badge b-${o.status}">${esc(t(o.status))}</span></td></tr>`).join('')}</table></div>`}
+function vStats(){const max=Math.max(...S.sales14);
+ return `<div class="kpis"><div class="kpi"><b>${dayTotal()} MAD</b><br>${esc(t('today'))}</div>
+ <div class="kpi"><b>${S.sales14.reduce((a,b)=>a+b,0)} MAD</b><br>14 ${lang==='ar'?'يوم':'jours'}</div>
+ <div class="kpi"><b>${Math.round(S.sales14.reduce((a,b)=>a+b,0)/14)} MAD</b><br>${esc(t('avg'))}/jour</div></div>
+ <h3 style="margin-bottom:8px">📈 ${esc(t('sales14'))}</h3>
+ <div class="bar" style="margin-bottom:26px">${S.sales14.map((v,i)=>`<div style="height:${Math.round(v/max*100)}%" title="${v} MAD"><span>${i+1}</span></div>`).join('')}</div>
+ <h3 style="margin-bottom:8px">🏆 ${esc(t('top'))}</h3>
+ <div class="card"><table>${[...S.menu].sort((a,b)=>b.sold-a.sold).slice(0,6).map(d=>
+ `<tr><td>${esc(d.emo)} ${esc(lang==='ar'?d.ar:d.fr)}</td><td><b>${d.sold}</b></td><td>${d.sold*d.price} MAD</td></tr>`).join('')}</table></div>`}
+function vAdmin(){return `<div class="grid">
+ <div class="card"><h3>🏪 ${esc(t('brand'))}</h3>
+ <label>${esc(t('brand'))} (عربي)</label><input id="bAr" value="${esc(S.brand.nameAr)}">
+ <label>${esc(t('brand'))} (FR)</label><input id="bFr" value="${esc(S.brand.nameFr)}">
+ <label>${esc(t('whatsapp'))}</label><input id="bWa" value="${esc(S.brand.whatsapp)}">
+ <label>${esc(t('color'))}</label><input id="bColor" type="color" value="${esc(S.brand.color)}">
+ <label>${esc(t('logoUp'))}</label><input id="bLogo" type="file" accept="image/png,image/jpeg,image/webp">
+ <button class="btn" id="bSave">${esc(t('save'))}</button></div>
+ <div class="card"><h3>🍽️ ${esc(t('addDish'))}</h3>
+ <label>الاسم بالعربية</label><input id="dAr"><label>Nom en français</label><input id="dFr">
+ <label>${esc(t('price'))}</label><input id="dPrice" type="number" min="0" max="100000" value="40">
+ <label>${esc(t('cat'))}</label><select id="dCat">${Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c[0]} ${esc(lang==='ar'?c[1]:c[2])}</option>`).join('')}</select>
+ <button class="btn" id="dAdd">${esc(t('add'))}</button>
+ <hr style="margin:14px 0;border:1px solid #ffedd5">
+ <div class="row"><button class="btn2 sm" id="expBtn">⬇ ${esc(t('export'))}</button>
+ <label class="btn2 sm" style="cursor:pointer">⬆ ${esc(t('import'))}<input id="impFile" type="file" accept="application/json" hidden></label>
+ <button class="btnBad sm" id="resetBtn">${esc(t('reset'))}</button></div></div></div>
+ <div class="card" style="margin-top:12px"><table><tr><th></th><th>${esc(t('menu'))}</th><th>${esc(t('price'))}</th><th></th></tr>
+ ${S.menu.map(d=>`<tr><td>${esc(d.emo)}</td><td>${esc(lang==='ar'?d.ar:d.fr)}</td>
+ <td><input type="number" min="0" max="100000" value="${d.price}" data-price="${d.id}" style="width:90px;margin:0"></td>
+ <td><button class="btnBad sm" data-deldish="${d.id}">${esc(t('del'))}</button></td></tr>`).join('')}</table></div>`}
+function normalize(raw){const d=seed(); if(!raw||typeof raw!=='object')return d;
+ const str=(v,n,f)=>typeof v==='string'?v.slice(0,n):f;
+ if(raw.brand){d.brand.nameAr=str(raw.brand.nameAr,60,d.brand.nameAr);d.brand.nameFr=str(raw.brand.nameFr,60,d.brand.nameFr);
+  d.brand.city=str(raw.brand.city,40,d.brand.city);d.brand.hours=str(raw.brand.hours,30,d.brand.hours);
+  d.brand.whatsapp=String(raw.brand.whatsapp||'').replace(/\D/g,'').slice(0,15)||d.brand.whatsapp;
+  d.brand.color=/^#[0-9a-f]{6}$/i.test(raw.brand.color)?raw.brand.color:d.brand.color;
+  d.brand.logo=/^data:image\/(png|jpeg|webp);/.test(raw.brand.logo||'')?raw.brand.logo:''}
+ if(Array.isArray(raw.menu)&&raw.menu.length)d.menu=raw.menu.slice(0,200).map(m=>({id:/^[a-z0-9_-]{1,20}$/i.test(m.id)?m.id:uid(),
+  ar:str(m.ar,80,'طبق'),fr:str(m.fr,80,'Plat'),price:clamp(m.price,0,100000),cat:CATS[m.cat]?m.cat:'mains',
+  emo:str(m.emo,4,'🍽️'),sold:clamp(m.sold,0,1000000)}));
+ return d}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function openDlg(html){$('#dlgBody').innerHTML=html;$('#dlg').showModal()}
+function pinDialog(cb){const has=!!localStorage.getItem('mq_pin');
+ openDlg(`<h3>🔐 ${esc(t('staff'))}</h3><p class="mut" style="margin:8px 0">${esc(has?t('locked'):t('pinSet'))}</p>
+ <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+ <p id="pinErr" style="color:var(--bad)"></p>
+ <div class="row"><button class="btn" id="pinGo">${esc(t('unlock'))}</button>
+ <button class="btn2" onclick="document.querySelector('#dlg').close()">${esc(t('close'))}</button></div>`);
+ $('#pinGo').onclick=async()=>{const v=$('#pinIn').value;
+  if(!/^\d{4,8}$/.test(v)){$('#pinErr').textContent=t('wrongPin');return}
+  const h=await sha('mq:'+v);
+  if(!has)localStorage.setItem('mq_pin',h);
+  if(localStorage.getItem('mq_pin')===h){unlocked=true;sessionStorage.setItem('mq_unlocked','1');$('#dlg').close();render();if(cb)cb()}
+  else $('#pinErr').textContent=t('wrongPin')}}
+function cartDialog(){const items=Object.entries(cart).filter(([id,q])=>dish(id)&&q>0);
+ const tableParam=new URLSearchParams(location.search).get('table');
+ openDlg(`<h3>🛒 ${esc(t('cart'))}</h3><div style="margin:10px 0">
+ ${items.length?items.map(([id,q])=>{const d=dish(id);return `<div class="row between"><span>${esc(d.emo)} ${esc(lang==='ar'?d.ar:d.fr)} ×${q}</span><b>${d.price*q} MAD</b></div>`}).join(''):`<p class="mut">${esc(t('empty'))}</p>`}
+ <hr style="margin:10px 0;border:1px solid #ffedd5"><div class="row between"><b>${esc(t('total'))}</b><b class="price">${cartTotal()} MAD</b></div></div>
+ <label>${esc(t('name'))}</label><input id="cName">
+ <label>${esc(t('address'))}</label><input id="cAddr" value="${tableParam?esc(t('table'))+' '+esc(tableParam.slice(0,3)):''}">
+ <label>${esc(t('note'))}</label><input id="cNote">
+ <div class="row"><button class="btnOk" id="sendOrder" ${items.length?'':'disabled'}>💬 ${esc(t('order'))}</button>
+ <button class="btn2" onclick="document.querySelector('#dlg').close()">${esc(t('close'))}</button></div>`);
+ const btn=$('#sendOrder'); if(btn)btn.onclick=()=>{
+  const name=$('#cName').value.slice(0,60)||'Client', addr=$('#cAddr').value.slice(0,120), note=$('#cNote').value.slice(0,200);
+  const lines=items.map(([id,q])=>`• ${dish(id).ar} ×${q} = ${dish(id).price*q} MAD`);
+  const ref='#'+(1045+S.orders.length);
+  S.orders.unshift({id:uid(),ref,client:name,table:tableParam?clamp(tableParam,0,99):0,
+   items:items.map(([id,q])=>[dish(id).ar,q]),total:cartTotal(),status:'new',time:Date.now(),
+   type:tableParam?'table':'delivery',zone:addr});
+  const msg=`طلب جديد ${ref}\n${lines.join('\n')}\nالمجموع: ${cartTotal()} MAD\nالاسم: ${name}\nالعنوان/الطاولة: ${addr}${note?'\nملاحظة: '+note:''}`;
+  cart={};save();$('#dlg').close();render();
+  window.open('https://wa.me/'+S.brand.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')}}
+function render(){applyLang();
+ if(STAFF_TABS.includes(tab)&&!unlocked){$('#view').innerHTML=`<div class="card" style="text-align:center;padding:36px">
+  <div style="font-size:48px">🔐</div><p style="margin:10px 0">${esc(t('locked'))}</p>
+  <button class="btn" id="lockBtn">${esc(t('unlock'))}</button></div>`;
+  $('#lockBtn').onclick=()=>pinDialog();return}
+ $('#view').innerHTML={menu:vMenu,tables:vTables,kitchen:vKitchen,delivery:vDelivery,stock:vStock,
+  personnel:vPersonnel,caisse:vCaisse,stats:vStats,admin:vAdmin}[tab]();
+ bind()}
+function bind(){const q=$('#q'); if(q)q.oninput=()=>{query=q.value;render();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{catFilter=b.dataset.cat;render()});
+ document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{cart[b.dataset.inc]=clamp((cart[b.dataset.inc]||0)+1,0,99);save();render()});
+ document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{cart[b.dataset.dec]=clamp((cart[b.dataset.dec]||0)-1,0,99);if(!cart[b.dataset.dec])delete cart[b.dataset.dec];save();render()});
+ document.querySelectorAll('[data-togtable]').forEach(b=>b.onclick=()=>{const tb=S.tables.find(x=>x.n==b.dataset.togtable);tb.occupied=!tb.occupied;save();render()});
+ document.querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>{const o=S.orders.find(x=>x.id===b.dataset.adv);
+  o.status={new:'prep',prep:'ready',ready:'done'}[o.status]||o.status;save();render()});
+ document.querySelectorAll('[data-driver]').forEach(b=>b.onclick=()=>{const d=S.drivers[+b.dataset.driver];
+  d.status=d.status==='available'?'busy':'available';save();render()});
+ document.querySelectorAll('[data-stock]').forEach(b=>b.onclick=()=>{const[id,dl]=b.dataset.stock.split('|');
+  const s=S.stock.find(x=>x.id===id);s.qty=clamp(s.qty+Number(dl),0,100000);save();render()});
+ const ia=$('#ingAdd'); if(ia)ia.onclick=()=>{const n=$('#ingName').value.trim().slice(0,60);if(!n)return;
+  S.stock.push({id:uid(),name:n,qty:clamp($('#ingQty').value,0,100000),unit:$('#ingUnit').value.slice(0,12)||'kg',min:5});save();render()};
+ document.querySelectorAll('[data-point]').forEach(b=>b.onclick=()=>{const s=S.staff.find(x=>x.id===b.dataset.point);
+  s.present=!s.present;s.since=s.present?new Date().toTimeString().slice(0,5):'';save();render()});
+ const sa=$('#saleAdd'); if(sa)sa.onclick=()=>{const v=clamp($('#saleAmt').value,0,100000);if(v>0){S.manualSales.push(v);save();render()}};
+ const bs=$('#bSave'); if(bs)bs.onclick=()=>{S.brand.nameAr=$('#bAr').value.slice(0,60)||S.brand.nameAr;
+  S.brand.nameFr=$('#bFr').value.slice(0,60)||S.brand.nameFr;
+  S.brand.whatsapp=$('#bWa').value.replace(/\D/g,'').slice(0,15)||S.brand.whatsapp;
+  if(/^#[0-9a-f]{6}$/i.test($('#bColor').value))S.brand.color=$('#bColor').value;save();render()};
+ const bl=$('#bLogo'); if(bl)bl.onchange=()=>{const f=bl.files[0];if(!f)return;
+  if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>512000){alert('PNG/JPG/WebP ≤ 500 Ko');return}
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,512/Math.max(img.width,img.height));
+   c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   S.brand.logo=c.toDataURL('image/webp',.85);save();render()};
+  img.src=URL.createObjectURL(f)};
+ const da=$('#dAdd'); if(da)da.onclick=()=>{const ar=$('#dAr').value.trim().slice(0,80),fr=$('#dFr').value.trim().slice(0,80);
+  if(!ar&&!fr)return;S.menu.unshift({id:uid(),ar:ar||fr,fr:fr||ar,price:clamp($('#dPrice').value,0,100000),
+  cat:CATS[$('#dCat').value]?$('#dCat').value:'mains',emo:CATS[$('#dCat').value][0],sold:0});save();render()};
+ document.querySelectorAll('[data-deldish]').forEach(b=>b.onclick=()=>{S.menu=S.menu.filter(d=>d.id!==b.dataset.deldish);save();render()});
+ document.querySelectorAll('[data-price]').forEach(inp=>inp.onchange=()=>{dish(inp.dataset.price).price=clamp(inp.value,0,100000);save();render()});
+ const ex=$('#expBtn'); if(ex)ex.onclick=()=>{const blob=new Blob([JSON.stringify({brand:S.brand,menu:S.menu},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='menuqr-config.json';a.click();
+  alert(lang==='ar'?'ملف خاص: يحتوي رقم واتساب والشعار، لا تشاركه علناً.':'Fichier privé : contient WhatsApp et logo, ne pas partager publiquement.')};
+ const im=$('#impFile'); if(im)im.onchange=()=>{const f=im.files[0];if(!f||f.size>1048576){alert('JSON ≤ 1 Mo');return}
+  f.text().then(txt=>{try{const n=normalize(JSON.parse(txt));S.brand=n.brand;S.menu=n.menu;save();render()}catch(e){alert('JSON invalide')}})};
+ const rs=$('#resetBtn'); if(rs)rs.onclick=()=>{if(confirm('Reset ?')){S=seed();cart={};save();render()}}}
+$('#langBtn').onclick=()=>{lang=lang==='ar'?'fr':'ar';localStorage.setItem('mq_lang',lang);render()};
+$('#pinBtn').onclick=()=>unlocked?alert('✓ '+t('staff')):pinDialog();
+$('#cartFab').onclick=cartDialog;
+render();
+</script>
+</body>
+</html>
