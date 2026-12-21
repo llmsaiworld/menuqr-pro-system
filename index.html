@@ -21,6 +21,14 @@ main{max-width:1180px;margin:auto;padding:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 2px 8px #0001}
 .dish .emo{font-size:44px;text-align:center;background:#ffedd5;border-radius:12px;padding:14px}
+.dish img.ph{width:100%;height:170px;object-fit:cover;border-radius:12px}
+.hero{position:relative;border-radius:20px;overflow:hidden;margin-bottom:14px}
+.hero img{width:100%;height:300px;object-fit:cover;display:block}
+.hero .cap{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,#000c);color:#fff;padding:44px 18px 16px}
+.hero h2{font-size:28px}.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.gal figure{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.gal img{width:100%;height:170px;object-fit:cover;display:block}.gal figcaption{padding:9px 12px;font-weight:700;font-size:14px}
+.banner{width:100%;height:190px;object-fit:cover;border-radius:18px;margin-bottom:14px}
 .price{color:var(--brand);font-weight:800;font-size:18px}.mut{color:var(--mut);font-size:13px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;margin:4px 0 10px;background:#fff}
@@ -57,7 +65,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:22px}
 <main id="view"></main>
 <button id="cartFab" class="btn">🛒 <span data-i="cart">السلة</span> · <b id="cartTotal">0</b> MAD</button>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-<footer>MenuQR Pro · <span data-i="demoNote">نسخة تجريبية: البيانات محفوظة في هذا المتصفح فقط (localStorage). النسخة المباعة تُربط بقاعدة بيانات وحساب خاص.</span><br><span data-i="noDomain">النطاق غير مشمول — Domaine non inclus</span></footer>
+<footer>MenuQR Pro · <span data-i="demoNote">نسخة تجريبية: البيانات محفوظة في هذا المتصفح فقط (localStorage). النسخة المباعة تُربط بقاعدة بيانات وحساب خاص.</span><br><span data-i="noDomain">النطاق غير مشمول — Domaine non inclus</span><br>Photos démo : Unsplash License & Wikimedia Commons (CC BY/BY-SA) — à remplacer par les photos réelles du client à l’installation.</footer>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -95,7 +103,25 @@ function seed(){return {
   ['بيتزا مغربية','Pizza marocaine',45,'pizza','🍕'],['طاكوس دجاج','Tacos poulet',40,'pizza','🌯'],['بانيني كفتة','Panini kefta',30,'pizza','🥪'],
   ['عصير برتقال طازج','Jus d’orange frais',20,'drinks','🍊'],['أتاي مغربي','Thé marocain',12,'drinks','🍵'],['قهوة','Café',14,'drinks','☕'],
   ['كعب غزال (4)','Cornes de gazelle (4)',28,'drinks','🌙'],['سلطة مغربية','Salade marocaine',22,'mains','🥗'],['زعلوك','Zaalouk',24,'mains','🍆']
- ].map((d,i)=>({id:'d'+(i+1),ar:d[0],fr:d[1],price:d[2],cat:d[3],emo:d[4],sold:20+((i*37)%140)})),
+ ].map((d,i)=>({id:'d'+(i+1),ar:d[0],fr:d[1],price:d[2],cat:d[3],emo:d[4],sold:20+((i*37)%140),
+  img:['https://commons.wikimedia.org/wiki/Special:FilePath/African%20Dinner.jpg?width=800',
+  'https://commons.wikimedia.org/wiki/Special:FilePath/Couscous%20of%20Fes.JPG?width=800',
+  'https://commons.wikimedia.org/wiki/Special:FilePath/Tangia%20in%20Marrakech%2003.jpg?width=800',
+  'https://images.unsplash.com/photo-1547592180-85f173990554?w=800',
+  'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800',
+  'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800',
+  'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800',
+  'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800',
+  'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=800',
+  'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800',
+  'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800',
+  'https://images.unsplash.com/photo-1550547660-d9450f859349?w=800',
+  'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800',
+  'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800',
+  'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800',
+  'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800',
+  'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800',
+  'https://commons.wikimedia.org/wiki/Special:FilePath/Tajine%20Marocain.jpg?width=800'][i]})),
  tables:Array.from({length:12},(_,i)=>({n:i+1,seats:[2,2,4,4,4,6][i%6],occupied:i%4===0})),
  orders:[
   {id:'o1',ref:'#1042',client:'يوسف',table:3,items:[['طاجين لحم بالبرقوق',2],['أتاي مغربي',2]],total:174,status:'new',time:Date.now()-6*60000,type:'table'},
@@ -112,10 +138,10 @@ function seed(){return {
  sales14:[1240,1380,1190,1520,1710,1980,2210,1340,1420,1280,1605,1830,2140,1765],
  manualSales:[]
 }}
-let S; try{S=JSON.parse(localStorage.getItem('mq_state_v2'))||seed()}catch(e){S=seed()}
+let S; try{S=JSON.parse(localStorage.getItem('mq_state_v3'))||seed()}catch(e){S=seed()}
 let cart={}; try{cart=JSON.parse(localStorage.getItem('mq_cart'))||{}}catch(e){cart={}}
 let tab='menu', catFilter='all', query='', unlocked=sessionStorage.getItem('mq_unlocked')==='1';
-const save=()=>{localStorage.setItem('mq_state_v2',JSON.stringify(S));localStorage.setItem('mq_cart',JSON.stringify(cart))};
+const save=()=>{localStorage.setItem('mq_state_v3',JSON.stringify(S));localStorage.setItem('mq_cart',JSON.stringify(cart))};
 const dish=id=>S.menu.find(d=>d.id===id);
 const cartTotal=()=>Object.entries(cart).reduce((a,[id,q])=>a+(dish(id)?dish(id).price*clamp(q,0,99):0),0);
 const TABS=[['menu','🍽️'],['tables','🪑'],['kitchen','👨‍🍳'],['delivery','🛵'],['stock','📦'],['personnel','👥'],['caisse','💰'],['stats','📊'],['admin','⚙️']];
@@ -132,11 +158,19 @@ function applyLang(){document.documentElement.lang=lang;document.documentElement
  $('#cartTotal').textContent=cartTotal();}
 function mins(ts){return Math.max(0,Math.round((Date.now()-ts)/60000))+' min'}
 function vMenu(){const list=S.menu.filter(d=>(catFilter==='all'||d.cat===catFilter)&&((d.ar+d.fr).toLowerCase().includes(query.toLowerCase())));
- return `<div class="notice">📱 ${lang==='ar'?'امسح QR على طاولتك، اختر أطباقك، وأرسل الطلب مباشرة إلى المطبخ وواتساب.':'Scannez le QR de votre table, choisissez, envoyez en cuisine et WhatsApp.'}</div>
+ return `<div class="hero"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400" alt="">
+  <div class="cap"><h2>${esc(lang==='ar'?S.brand.nameAr:S.brand.nameFr)}</h2>
+  <p>${lang==='ar'?'مطبخ مغربي أصيل · قاعة دافئة · خدمة سريعة':'Cuisine marocaine authentique · salle chaleureuse · service rapide'}</p></div></div>
+ <div class="gal">
+  <figure><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900" alt=""><figcaption>🪑 ${lang==='ar'?'قاعة المطعم':'La salle'}</figcaption></figure>
+  <figure><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900" alt=""><figcaption>👨‍🍳 ${lang==='ar'?'مطبخنا':'Notre cuisine'}</figcaption></figure>
+  <figure><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900" alt=""><figcaption>🍽️ ${lang==='ar'?'أطباق تُحضّر عند الطلب':'Plats préparés à la commande'}</figcaption></figure>
+ </div>
+ <div class="notice">📱 ${lang==='ar'?'امسح QR على طاولتك، اختر أطباقك، وأرسل الطلب مباشرة إلى المطبخ وواتساب.':'Scannez le QR de votre table, choisissez, envoyez en cuisine et WhatsApp.'}</div>
  <input id="q" placeholder="${esc(t('search'))}" value="${esc(query)}">
  <div class="row" style="margin-bottom:12px"><button class="btn2 sm" data-cat="all">${esc(t('all'))}</button>
  ${Object.entries(CATS).map(([k,c])=>`<button class="btn2 sm" data-cat="${k}">${c[0]} ${esc(lang==='ar'?c[1]:c[2])}</button>`).join('')}</div>
- <div class="grid">${list.map(d=>`<div class="card dish"><div class="emo">${esc(d.emo)}</div>
+ <div class="grid">${list.map(d=>`<div class="card dish">${d.img?`<img class="ph" loading="lazy" src="${esc(d.img)}" alt="${esc(lang==='ar'?d.ar:d.fr)}">`:`<div class="emo">${esc(d.emo)}</div>`}
   <h3 style="margin:8px 0">${esc(lang==='ar'?d.ar:d.fr)}</h3><p class="mut">${esc(lang==='ar'?d.fr:d.ar)}</p>
   <div class="row between" style="margin-top:10px"><span class="price">${clamp(d.price,0,100000)} MAD</span>
   <span class="row"><button class="btn2 sm" data-dec="${d.id}">−</button><b>${clamp(cart[d.id]||0,0,99)}</b>
@@ -158,7 +192,8 @@ function orderCard(o){const next={new:'prep',prep:'ready',ready:'done'}[o.status
  ${o.items.map(i=>`<div class="row between"><span>${esc(i[0])}</span><b>×${clamp(i[1],0,99)}</b></div>`).join('')}
  <div class="row between" style="margin-top:6px"><b>${clamp(o.total,0,1000000)} MAD</b>
  ${next?`<button class="btnOk sm" data-adv="${o.id}">${esc(t('advance'))} →</button>`:''}</div></div>`}
-function vKitchen(){return `<div class="kanban">${['new','prep','ready','done'].map(st=>
+function vKitchen(){return `<img class="banner" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=1400" alt="">
+ <div class="kanban">${['new','prep','ready','done'].map(st=>
  `<div class="col"><h3><span class="badge b-${st}">${esc(t(st))}</span> ${S.orders.filter(o=>o.status===st).length}</h3>
  ${S.orders.filter(o=>o.status===st).map(orderCard).join('')||'<p class="mut">—</p>'}</div>`).join('')}</div>`}
 function vDelivery(){return `<h2 style="margin-bottom:10px">🛵 ${esc(t('zones'))}</h2>
@@ -179,7 +214,8 @@ function vStock(){const low=S.stock.filter(s=>s.qty<=s.min);
  <div class="card" style="margin-top:12px"><h3>${esc(t('addIng'))}</h3>
  <label>${esc(t('ingredient'))}</label><input id="ingName"><label>${esc(t('qty'))}</label><input id="ingQty" type="number" value="10">
  <label>${esc(t('unit'))}</label><input id="ingUnit" value="kg"><button class="btn" id="ingAdd">${esc(t('add'))}</button></div>`}
-function vPersonnel(){return `<div class="kpis"><div class="kpi"><b>${S.staff.filter(s=>s.present).length}/${S.staff.length}</b><br>${esc(t('present'))}</div></div>
+function vPersonnel(){return `<img class="banner" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1400" alt="">
+ <div class="kpis"><div class="kpi"><b>${S.staff.filter(s=>s.present).length}/${S.staff.length}</b><br>${esc(t('present'))}</div></div>
  <div class="grid">${S.staff.map(s=>`<div class="card"><div class="row between"><b>${esc(s.name)}</b>
  <span class="badge ${s.present?'b-ready':'b-done'}">${esc(s.present?t('present'):t('absent'))}</span></div>
  <p class="mut">${esc(t('role'))}: ${esc(s.role)}${s.present&&s.since?' · ⏱ '+esc(s.since):''}</p>
@@ -235,7 +271,7 @@ function normalize(raw){const d=seed(); if(!raw||typeof raw!=='object')return d;
   d.brand.logo=/^data:image\/(png|jpeg|webp);/.test(raw.brand.logo||'')?raw.brand.logo:''}
  if(Array.isArray(raw.menu)&&raw.menu.length)d.menu=raw.menu.slice(0,200).map(m=>({id:/^[a-z0-9_-]{1,20}$/i.test(m.id)?m.id:uid(),
   ar:str(m.ar,80,'طبق'),fr:str(m.fr,80,'Plat'),price:clamp(m.price,0,100000),cat:CATS[m.cat]?m.cat:'mains',
-  emo:str(m.emo,4,'🍽️'),sold:clamp(m.sold,0,1000000)}));
+  emo:str(m.emo,4,'🍽️'),sold:clamp(m.sold,0,1000000),img:/^https:\/\//.test(m.img||'')?String(m.img).slice(0,300):''}));
  return d}
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
